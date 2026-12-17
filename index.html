@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agung Jaya Saputra — QA Engineer</title>
+<style>body{margin:0;background:#000}</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.26.4/babel.min.js"></script>
+<script type="text/babel" data-presets="react">
+const { useState, useEffect } = React;
+
+/* ==========================================================
+   PORTFOLIO QA ENGINEER — Hitam • Putih • Biru
+   Cara pakai:
+   1. Ganti semua data di objek DATA di bawah ini.
+   2. Upload index.html, foto, dan CV ke repo GitHub Pages.
+   ========================================================== */
+
+const DATA = {
+  name: "Agung Jaya Saputra",
+  role: "QA Engineer",
+  photo: "foto-agung.jpg", // taruh foto di folder yang sama dengan index.html
+  status: "Saat ini QA Engineer di PT Talent Tech",
+  location: "Depok, Jawa Barat",
+  email: "agungjayasaputraa@gmail.com",
+  phone: "+62 857-7540-4294",
+  links: {
+    linkedin: "https://example.com/linkedin", // DUMMY, ganti
+    github: "https://example.com/github", // DUMMY, ganti
+    medium: "https://example.com/medium", // DUMMY, ganti
+    cv: "CV-Agung-Jaya-Saputra.pdf", // taruh PDF di folder yang sama
+  },
+  about: [
+    "Saya adalah seorang Quality Assurance Engineer dengan pengalaman lebih dari 5 tahun dalam memastikan kualitas, stabilitas, dan keandalan perangkat lunak di berbagai proyek. Memiliki kompetensi dalam merancang dan menerapkan strategi pengujian yang efektif, mengidentifikasi serta menganalisis defect, dan memastikan aplikasi memenuhi kebutuhan bisnis maupun standar kualitas yang telah ditetapkan.",
+    "Berpengalaman dalam berbagai jenis pengujian, meliputi Web Application Testing, Mobile Application Testing (Android & iOS), API Testing, Database Testing, Performance Testing, dan User Acceptance Testing (UAT). Saya juga memiliki keahlian dalam test automation menggunakan Selenium, Katalon dan RestAssured untuk meningkatkan efisiensi, konsistensi, dan cakupan pengujian.",
+  ],
+  skills: [
+    {
+      group: "Manual Testing",
+      items: [
+        "Test Case dari desain Figma",
+        "End-to-End Testing",
+        "Cross-platform Testing",
+        "UAT",
+        "Bug Reporting",
+      ],
+    },
+    {
+      group: "Automation",
+      items: ["Selenium", "Appium", "Katalon", "Java"],
+    },
+    {
+      group: "API & Performance",
+      items: ["Postman", "Apache JMeter", "Validasi Auth & Response", "Error Handling"],
+    },
+    {
+      group: "Database & Debugging",
+      items: [
+        "SQL",
+        "SQL Server",
+        "Oracle",
+        "MariaDB",
+        "DBeaver",
+        "MongoDB Compass",
+        "OpenShift (OCP) / Red Hat",
+      ],
+    },
+    {
+      group: "Test Management",
+      items: ["Jira", "Jira Xray", "Trello", "Figma"],
+    },
+    {
+      group: "Metodologi",
+      items: ["SCRUM-Agile", "Kolaborasi Tim", "Task Scheduler Automation"],
+    },
+  ],
+  experience: [
+    {
+      title: "QA Engineer",
+      company: "PT Talent Tech",
+      period: "Mar 2025 — Sekarang",
+      points: [
+        "Ditempatkan di Bullion Team untuk proyek keuangan berbasis emas: Gold Deposit, Gold Trading, Physical Gold Deposit, dan Gold Working Capital Loan.",
+        "Automation testing aplikasi web dan mobile menggunakan Selenium dan Appium.",
+        "Membuat dan mengelola test scenario serta test case dengan JIRA Xray.",
+        "Menjalankan UAT bersama end user untuk memastikan kebutuhan bisnis terpenuhi.",
+        "API testing dengan Postman, serta database testing dengan DBeaver dan MongoDB Compass.",
+        "Debugging dan investigasi issue di environment OpenShift Container Platform (OCP) / Red Hat.",
+      ],
+    },
+    {
+      title: "Quality Assurance",
+      company: "PT Avows Technologies",
+      period: "Jul 2023 — Des 2024",
+      points: [
+        "Database testing (SQL Server, Oracle, MariaDB) untuk memastikan akurasi, integritas, dan performa data.",
+        "API testing dengan Postman: cek endpoint, autentikasi, validasi response, dan error handling.",
+        "Debugging aplikasi di virtual machine untuk menguji dan menyelesaikan masalah di lingkungan terkontrol.",
+        "Memakai Task Scheduler untuk mengotomatisasi tugas dan proses.",
+        "Load, scalability, dan reliability testing dengan Apache JMeter.",
+        "Menjalankan UAT agar produk sesuai kebutuhan user dan siap dipakai.",
+      ],
+    },
+    {
+      title: "Quality Assurance",
+      company: "PT Telekomunikasi Indonesia",
+      period: "Jul 2022 — Jun 2023",
+      points: [
+        "Menjalankan UAT untuk memastikan produk memenuhi kebutuhan user.",
+        "API testing dengan Postman: endpoint, request/response, autentikasi, dan error.",
+        "Menguji aplikasi di Android, iOS, dan desktop agar fungsi, tampilan, dan performa konsisten.",
+        "Mengelola tugas dan sprint dengan Trello (visual board dan automation).",
+        "Menerapkan SCRUM-Agile dengan fokus pada continuous improvement.",
+      ],
+    },
+    {
+      title: "Quality Assurance",
+      company: "PT Tokopedia",
+      period: "Apr 2021 — Jun 2022",
+      points: [
+        "Menganalisis desain di Figma untuk membuat test case yang sesuai kebutuhan UI/UX dan fungsionalitas.",
+        "Menguji alur aplikasi dari awal sampai akhir: fungsi, user journey, dan konsistensi UI antar platform.",
+        "API testing untuk fungsi, performa, dan integrasi layanan backend.",
+        "Testing di Android, iOS, desktop, dan versi mobile lite untuk memastikan responsivitas dan performa.",
+        "Memakai Jira untuk mengelola tugas, melacak progres, dan mencatat bug; bekerja dengan SCRUM-Agile.",
+      ],
+    },
+  ],
+  projects: [
+    // DATA DUMMY: ganti dengan data asli
+    { name: "[Contoh] Web Automation", desc: "Framework UI test dengan Selenium dan Java.", tags: ["Selenium", "Java"], url: "https://example.com/web-automation" },
+    { name: "[Contoh] API Testing", desc: "Koleksi Postman untuk validasi endpoint.", tags: ["Postman", "API"], url: "https://example.com/api-testing" },
+  ],
+  posts: [
+    // DATA DUMMY: ganti dengan data asli
+    { tag: "Testing", title: "[Contoh] Cara Menulis Test Case yang Jelas", excerpt: "Langkah sederhana menyusun test case yang mudah dipahami tim.", date: "10 Des 2026", url: "https://example.com/test-case" },
+    { tag: "Automation", title: "[Contoh] Mulai Automation dengan Selenium", excerpt: "Hal yang perlu disiapkan sebelum menulis script pertama.", date: "1 Des 2026", url: "https://example.com/selenium" },
+  ],
+  certificates: [
+    // DATA DUMMY: ganti dengan data asli
+    { name: "[Contoh] ISTQB Foundation Level", issuer: "Penerbit Contoh", year: "2024" },
+    { name: "[Contoh] Selenium Automation", issuer: "Penerbit Contoh", year: "2023" },
+  ],
+  education: [
+    {
+      title: "Bachelor of Information Technology",
+      place: "Universitas Indraprasta PGRI",
+      period: "2017 — 2021",
+    },
+  ],
+  domains: [
+    { title: "Fintech / Keuangan Emas", desc: "PT Talent Tech — Bullion Team" },
+    { title: "Database & Infrastruktur", desc: "PT Avows Technologies" },
+    { title: "Telekomunikasi", desc: "PT Telekomunikasi Indonesia" },
+    { title: "E-Commerce", desc: "PT Tokopedia" },
+  ],
+};
+
+const NAV = [
+  ["about", "Tentang"],
+  ["skills", "Skill"],
+  ["experience", "Pengalaman"],
+  ["certificates", "Sertifikat"],
+  ["projects", "Project"],
+  ["blog", "Blog"],
+];
+
+const css = `
+.pf{
+  --bg:#000000; --bg2:#111113; --card:#151518; --line:#26262b;
+  --text:#f5f5f7; --muted:#9a9aa3; --accent:#3b82f6; --accent-soft:rgba(59,130,246,.12);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background:var(--bg); color:var(--text); line-height:1.55; min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+  text-align:left; width:100%; max-width:none; margin:0; padding:0;
+}
+.pf *{box-sizing:border-box;margin:0;padding:0}
+.pf a{color:inherit;text-decoration:none}
+.pf .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.pf section{padding:48px 0;border-top:1px solid var(--line)}
+.pf .eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:10px}
+.pf h2{font-size:32px;font-weight:700;letter-spacing:-.02em;margin-bottom:20px}
+
+/* nav */
+.pf nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.pf .nav-in{display:flex;align-items:center;justify-content:space-between;height:64px}
+.pf .logo{font-weight:700;letter-spacing:-.02em}
+.pf .logo span{color:var(--accent)}
+.pf .links{display:flex;gap:28px;align-items:center}
+.pf .links a{font-size:14px;color:var(--muted);transition:.2s}
+.pf .links a:hover{color:var(--text)}
+
+/* hero */
+.pf .hero{padding-top:48px;padding-bottom:40px;border-top:none}
+.pf .badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);border:1px solid var(--line);padding:6px 14px;border-radius:999px;margin-bottom:16px}
+.pf .dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.18)}
+.pf h1{font-size:clamp(40px,7vw,68px);font-weight:800;letter-spacing:-.035em;line-height:1.05}
+.pf h1 .blue{color:var(--accent)}
+.pf .role{font-size:clamp(18px,2.4vw,24px);color:var(--muted);margin-top:14px;font-weight:500}
+.pf .tag{max-width:600px;margin-top:22px;color:var(--muted);font-size:17px}
+.pf .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.pf .btn{padding:12px 22px;border-radius:10px;font-weight:600;font-size:14px;border:1px solid var(--line);transition:.2s;display:inline-block}
+.pf .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.pf .btn.primary:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.pf .btn:not(.primary):hover{border-color:var(--accent);color:var(--accent)}
+
+/* foto hero: menyatu dengan background, tanpa border */
+.pf .hero-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:56px;align-items:center}
+.pf .hero-grid h1{font-size:clamp(34px,5vw,56px)}
+.pf .photo{
+  width:100%;max-width:380px;aspect-ratio:4/5;object-fit:cover;object-position:top;
+  justify-self:end;display:block;border:none;border-radius:0;box-shadow:none;
+  -webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 98%),linear-gradient(to right,transparent,#000 14%,#000 86%,transparent);
+  mask-image:linear-gradient(to bottom,#000 55%,transparent 98%),linear-gradient(to right,transparent,#000 14%,#000 86%,transparent);
+  -webkit-mask-composite:source-in;
+  mask-composite:intersect;
+}
+
+/* about */
+.pf .about{display:grid;grid-template-columns:1.4fr 1fr;gap:28px}
+.pf .about p{color:var(--muted);margin-bottom:16px;font-size:16px}
+.pf .info{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:24px;height:fit-content}
+.pf .info div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.pf .info div:last-child{border:none}
+.pf .info span{color:var(--muted)}
+
+/* skills */
+.pf .grid4{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.pf .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;transition:.25s}
+.pf .card:hover{border-color:var(--accent);transform:translateY(-3px)}
+.pf .card h3{font-size:16px;margin-bottom:10px}
+.pf .chips{display:flex;flex-wrap:wrap;gap:8px}
+.pf .chip{font-size:13px;padding:6px 12px;border-radius:8px;background:var(--accent-soft);color:var(--accent);font-weight:500}
+
+/* experience */
+.pf .tl{border-left:1px solid var(--line);margin-left:6px}
+.pf .tl-item{position:relative;padding:0 0 22px 28px}
+.pf .tl-item:last-child{padding-bottom:0}
+.pf .tl-item::before{content:"";position:absolute;left:-6px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.pf .tl-head h3{font-size:18px}
+.pf .company{color:var(--accent);font-size:14px;font-weight:600;margin-top:2px}
+.pf .period{font-size:13px;color:var(--muted);margin:2px 0 12px}
+.pf .tl ul{list-style:none}
+.pf .tl li{color:var(--muted);font-size:15px;padding-left:18px;position:relative;margin-bottom:3px}
+.pf .tl li::before{content:"›";position:absolute;left:0;color:var(--accent)}
+
+/* projects */
+.pf .proj .arrow{float:right;color:var(--muted);transition:.2s}
+.pf .proj:hover .arrow{color:var(--accent);transform:translate(2px,-2px)}
+.pf .proj p{color:var(--muted);font-size:14px;margin:8px 0 16px}
+
+/* edu */
+.pf .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pf .list{list-style:none}
+.pf .list li{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
+.pf .list li:last-child{border:none}
+.pf .list b{display:block;color:var(--text);font-size:15px}
+
+/* blog */
+.pf .tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.pf .tagbtn{background:none;border:1px solid var(--line);color:var(--muted);padding:6px 14px;border-radius:999px;font-size:13px;cursor:pointer;transition:.2s;font-family:inherit}
+.pf .tagbtn:hover{border-color:var(--accent);color:var(--text)}
+.pf .tagbtn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.pf .blog-intro{color:var(--muted);max-width:560px;margin:-20px 0 28px}
+.pf .blog-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.pf .post{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;transition:.25s}
+.pf .post:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 14px 32px -18px var(--accent)}
+.pf .cover{position:relative;height:150px;overflow:hidden}
+.pf .cover::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.2) 1px,transparent 1px);background-size:18px 18px}
+.pf .cover.c0{background:linear-gradient(135deg,#1d4ed8,#0a0a0a)}
+.pf .cover.c1{background:linear-gradient(135deg,#0a0a0a,#3b82f6)}
+.pf .cover.c2{background:linear-gradient(135deg,#4b5563,#0a0a0a)}
+.pf .cover.c3{background:linear-gradient(135deg,#60a5fa,#1e3a8a)}
+.pf .cover span{position:absolute;left:18px;bottom:16px;z-index:1;font-size:12px;font-weight:600;letter-spacing:.06em;color:#fff;background:rgba(0,0,0,.4);padding:4px 12px;border-radius:999px}
+.pf .cover.has-img::before{display:none}
+.pf .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pf .meta .ext{color:var(--accent);font-weight:600}
+.pf .empty{grid-column:1/-1;border:1px dashed var(--line);border-radius:16px;padding:24px;text-align:center;color:var(--muted)}
+.pf .empty b{display:block;color:var(--text);font-size:18px;margin-bottom:6px}
+.pf .more{margin-top:28px}
+.pf .post-body{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.pf .post h3{font-size:19px;line-height:1.3;letter-spacing:-.01em}
+.pf .post p{color:var(--muted);font-size:14px}
+.pf .meta{font-size:12.5px;color:var(--muted);margin-top:auto;padding-top:6px}
+.pf .post.feature{grid-column:1/-1;flex-direction:row}
+.pf .post.feature .cover{height:auto;min-height:260px;flex:1}
+.pf .post.feature .post-body{flex:1.2;padding:32px;justify-content:center}
+.pf .post.feature h3{font-size:26px}
+.pf .post.feature p{font-size:15px}
+
+/* footer / kontak */
+.pf footer{border-top:1px solid var(--line);padding:36px 0 20px}
+.pf .mail{font-weight:700;letter-spacing:-.02em;color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:2px}
+.pf .foot-top{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:flex-end;padding-bottom:32px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.pf .foot-top h3{font-size:26px;letter-spacing:-.02em;margin-bottom:8px;color:var(--text)}
+.pf .foot-top p{color:var(--muted);font-size:15px;max-width:420px;margin-bottom:14px}
+.pf .foot-top .mail{font-size:clamp(18px,2.4vw,22px)}
+.pf .foot-top .phone{display:block;margin-top:10px;font-size:14px}
+.pf .copy{font-size:13px;color:var(--muted);text-align:center}
+
+@media(max-width:820px){
+  .pf .links a{display:none}
+  .pf .hero-grid{grid-template-columns:1fr;gap:32px}
+  .pf .photo{justify-self:center;max-width:260px;order:-1}
+  .pf .about,.pf .grid4,.pf .two{grid-template-columns:1fr}
+  .pf .blog-grid{grid-template-columns:1fr}
+  .pf .post.feature{flex-direction:column}
+  .pf .post.feature .cover{min-height:150px;height:150px;flex:none}
+  .pf .post.feature .post-body{padding:22px}
+  .pf .post.feature h3{font-size:21px}
+  .pf section{padding:36px 0}
+  .pf .hero{padding-top:32px;padding-bottom:32px}
+}
+`;
+
+function Portfolio() {
+  const [tag, setTag] = useState("Semua");
+
+  useEffect(() => {
+    document.documentElement.style.scrollBehavior = "smooth";
+    return () => {
+      document.documentElement.style.scrollBehavior = "";
+    };
+  }, []);
+
+  const scrollToId = (id) => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+  };
+  const go = (e, id) => {
+    e.preventDefault();
+    scrollToId(id);
+  };
+
+  const tags = ["Semua", ...Array.from(new Set(DATA.posts.map((p) => p.tag)))];
+  const shown = tag === "Semua" ? DATA.posts : DATA.posts.filter((p) => p.tag === tag);
+  const coverOf = (p) => "c" + (DATA.posts.indexOf(p) % 4);
+
+  const navbar = (
+    <nav>
+      <div className="wrap nav-in">
+        <a href="#top" className="logo" onClick={(e) => go(e, "top")}>
+          {DATA.name.split(" ")[0]}
+          <span>.</span>qa
+        </a>
+        <div className="links">
+          {NAV.map(([id, label]) => (
+            <a key={id} href={`#${id}`} onClick={(e) => go(e, id)}>
+              {label}
+            </a>
+          ))}
+        </div>
+      </div>
+    </nav>
+  );
+
+  const footer = (
+    <footer id="contact">
+      <div className="wrap">
+        <div className="foot-top">
+          <div>
+            <h3>Mari terhubung</h3>
+            <p>
+              Punya produk yang ingin dipastikan kualitasnya, atau sekadar ingin berdiskusi soal
+              testing? Hubungi saya.
+            </p>
+            <a className="mail" href={`mailto:${DATA.email}`}>{DATA.email}</a>
+            <span className="phone">{DATA.phone}</span>
+          </div>
+          <div className="cta" style={{ marginTop: 0 }}>
+            {DATA.links.linkedin && (
+              <a className="btn" href={DATA.links.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+            )}
+            {DATA.links.github && (
+              <a className="btn" href={DATA.links.github} target="_blank" rel="noreferrer">GitHub</a>
+            )}
+            {DATA.links.cv && (
+              <a className="btn primary" href={DATA.links.cv} download>Unduh CV</a>
+            )}
+          </div>
+        </div>
+        <div className="copy">
+          © {new Date().getFullYear()} {DATA.name} — QA Engineer. Dibuat dengan React.
+        </div>
+      </div>
+    </footer>
+  );
+
+  /* ---------- HALAMAN UTAMA ---------- */
+  return (
+    <div className="pf">
+      <style>{css}</style>
+
+      {navbar}
+
+      {/* HERO */}
+      <header id="top" className="wrap hero">
+        <div className="hero-grid">
+          <div>
+            <div className="badge">
+              <i className="dot" /> {DATA.status}
+            </div>
+            <h1>
+              Halo, saya <span className="blue">{DATA.name}</span>.
+            </h1>
+            <p className="role">{DATA.role} · {DATA.location}</p>
+            {DATA.tagline && <p className="tag">{DATA.tagline}</p>}
+            <div className="cta">
+              <a className="btn primary" href="#contact" onClick={(e) => go(e, "contact")}>Hubungi Saya</a>
+              {DATA.links.cv && <a className="btn" href={DATA.links.cv} download>Unduh CV</a>}
+              <a className="btn" href="#projects" onClick={(e) => go(e, "projects")}>Lihat Project</a>
+            </div>
+          </div>
+          {DATA.photo && (
+            <img className="photo" src={DATA.photo} alt={DATA.name} />
+          )}
+        </div>
+      </header>
+
+      {/* ABOUT */}
+      <section id="about">
+        <div className="wrap">
+          <div className="eyebrow">Tentang</div>
+          <h2>Mengenal saya lebih dekat</h2>
+          <div className="about">
+            <div>
+              {DATA.about.map((p, i) => (
+                <p key={i}>{p}</p>
+              ))}
+            </div>
+            <div className="info">
+              <div><span>Posisi</span><b>{DATA.role}</b></div>
+              <div><span>Lokasi</span><b>{DATA.location}</b></div>
+              <div><span>Email</span><b>{DATA.email}</b></div>
+              <div><span>Telepon</span><b>{DATA.phone}</b></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SKILLS */}
+      <section id="skills">
+        <div className="wrap">
+          <div className="eyebrow">Keahlian</div>
+          <h2>Skill & tools</h2>
+          <div className="grid4">
+            {DATA.skills.map((g) => (
+              <div className="card" key={g.group}>
+                <h3>{g.group}</h3>
+                <div className="chips">
+                  {g.items.map((it) => (
+                    <span className="chip" key={it}>{it}</span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+
+        </div>
+      </section>
+
+      {/* EXPERIENCE */}
+      <section id="experience">
+        <div className="wrap">
+          <div className="eyebrow">Pengalaman</div>
+          <h2>Perjalanan karier</h2>
+          <div className="tl">
+            {DATA.experience.map((e) => (
+              <div className="tl-item" key={e.title + e.period}>
+                <div className="tl-head">
+                  <h3>{e.title}</h3>
+                </div>
+                <div className="company">{e.company}</div>
+                <div className="period">{e.period}</div>
+                <ul>
+                  {e.points.map((pt, i) => (
+                    <li key={i}>{pt}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CERTIFICATES */}
+      <section id="certificates">
+        <div className="wrap">
+          <div className="eyebrow">Sertifikat</div>
+          <h2>Sertifikasi & pelatihan</h2>
+          <div className="grid4">
+            {DATA.certificates.map((c) => (
+              <div className="card" key={c.name}>
+                <h3>{c.name}</h3>
+                <p className="period">{c.issuer} · {c.year}</p>
+                {c.url && (
+                  <a className="company" href={c.url} target="_blank" rel="noreferrer">Lihat sertifikat ↗</a>
+                )}
+              </div>
+            ))}
+            {DATA.certificates.length === 0 && (
+              <div className="empty">
+                <b>Sertifikat segera ditambahkan</b>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* PROJECTS */}
+      <section id="projects">
+        <div className="wrap">
+          <div className="eyebrow">Project</div>
+          <h2>Project di GitHub</h2>
+          <div className="grid4">
+            {DATA.projects.map((p) => (
+              <a
+                className="card proj"
+                href={p.url}
+                target="_blank"
+                rel="noreferrer"
+                key={p.url}
+              >
+                <span className="arrow">↗</span>
+                <h3>{p.name}</h3>
+                <p>{p.desc}</p>
+                <div className="chips">
+                  {(p.tags || []).map((t) => (
+                    <span className="chip" key={t}>{t}</span>
+                  ))}
+                </div>
+              </a>
+            ))}
+            {DATA.projects.length === 0 && (
+              <div className="empty">
+                <b>Project segera hadir</b>
+                Saya sedang menyiapkan project automation dan API testing untuk dibagikan di GitHub.
+              </div>
+            )}
+          </div>
+          {DATA.links.github && (
+            <a className="btn more" href={DATA.links.github} target="_blank" rel="noreferrer">
+              Lihat semua di GitHub ↗
+            </a>
+          )}
+        </div>
+      </section>
+
+      {/* EDUCATION & DOMAINS */}
+      <section id="education">
+        <div className="wrap two">
+          <div>
+            <div className="eyebrow">Pendidikan</div>
+            <h2 style={{ fontSize: 24, marginBottom: 12 }}>Latar belakang</h2>
+            <ul className="list">
+              {DATA.education.map((ed) => (
+                <li key={ed.title}>
+                  <b>{ed.title}</b>
+                  {ed.place} · {ed.period}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <div className="eyebrow">Bidang</div>
+            <h2 style={{ fontSize: 24, marginBottom: 12 }}>Industri yang dikerjakan</h2>
+            <ul className="list">
+              {DATA.domains.map((d) => (
+                <li key={d.title}>
+                  <b>{d.title}</b>
+                  {d.desc}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* BLOG */}
+      <section id="blog">
+        <div className="wrap">
+          <div className="eyebrow">Blog</div>
+          <h2>Catatan seputar QA</h2>
+          <p className="blog-intro">
+            Tulisan saya seputar testing dan automation. Klik kartu untuk membacanya di Medium.
+          </p>
+          {tags.length > 2 && (
+            <div className="tags">
+              {tags.map((t) => (
+                <button
+                  key={t}
+                  className={`tagbtn ${tag === t ? "on" : ""}`}
+                  onClick={() => setTag(t)}
+                >
+                  {t}
+                </button>
+              ))}
+            </div>
+          )}
+          <div className="blog-grid">
+            {shown.map((p, i) => (
+              <a
+                key={p.url}
+                href={p.url}
+                target="_blank"
+                rel="noreferrer"
+                className={`post ${i === 0 ? "feature" : ""}`}
+              >
+                <div className={`cover ${coverOf(p)} ${p.image ? "has-img" : ""}`}>
+                  {p.image && <img src={p.image} alt="" loading="lazy" />}
+                  {p.tag && <span>{p.tag}</span>}
+                </div>
+                <div className="post-body">
+                  <h3>{p.title}</h3>
+                  <p>{p.excerpt}</p>
+                  <div className="meta">
+                    {p.date && <>{p.date} · </>}
+                    <span className="ext">Baca di {p.source || "Medium"} ↗</span>
+                  </div>
+                </div>
+              </a>
+            ))}
+            {shown.length === 0 && (
+              <div className="empty">
+                <b>Tulisan pertama segera hadir</b>
+                Saya sedang menyiapkan artikel seputar QA. Pantau terus ya.
+              </div>
+            )}
+          </div>
+          {DATA.links.medium && (
+            <a className="btn more" href={DATA.links.medium} target="_blank" rel="noreferrer">
+              Lihat semua di Medium ↗
+            </a>
+          )}
+        </div>
+      </section>
+
+      {footer}
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<Portfolio />);
+</script>
+</body>
+</html>
